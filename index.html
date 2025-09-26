@@ -1,0 +1,84 @@
+import { useState } from "react";
+
+export default function BonusHunter() {
+  const [balance, setBalance] = useState(85);
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [upi, setUpi] = useState("");
+
+  const handleJoin = () => {
+    setBalance(balance + 25);
+  };
+
+  const handleWithdraw = () => {
+    if (balance >= 200) {
+      alert(`Withdrawal request sent to: ${upi}`);
+    } else {
+      alert("Minimum withdraw amount is ₹200!");
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-black relative">
+      <div className="absolute inset-0 bg-[url('https://i.ibb.co/GQWwCHz/matrix-bg.png')] bg-cover opacity-40"></div>
+
+      <div className="relative bg-gradient-to-b from-gray-900 to-black p-6 rounded-2xl shadow-2xl w-80 text-center border border-cyan-500">
+        {showWelcome ? (
+          <div>
+            <h1 className="text-2xl font-bold text-cyan-400 mb-2">
+              Welcome Bonus
+            </h1>
+            <p className="text-gray-400 mb-4">
+              Claim your random starting bonus!
+            </p>
+            <h2 className="text-4xl font-bold text-green-400 mb-6">₹85</h2>
+            <button
+              onClick={() => setShowWelcome(false)}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-semibold shadow-md"
+            >
+              Claim & Start Mission
+            </button>
+          </div>
+        ) : (
+          <div>
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-white mb-2">
+                Balance: <span className="text-green-400">₹{balance}</span>
+              </h2>
+              <p className="text-gray-400 text-sm">
+                Minimum Withdraw: ₹200
+              </p>
+            </div>
+
+            <div className="bg-gray-800 rounded-xl p-4 mb-4">
+              <p className="text-white mb-2 font-semibold">
+                Join For Free Payment{" "}
+                <span className="text-green-400">+₹25</span>
+              </p>
+              <button
+                onClick={handleJoin}
+                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-xl"
+              >
+                Join
+              </button>
+            </div>
+
+            <input
+              type="text"
+              placeholder="Enter Your UPI Address"
+              value={upi}
+              onChange={(e) => setUpi(e.target.value)}
+              className="w-full mb-3 px-4 py-2 rounded-xl bg-gray-900 text-white border border-gray-700 focus:outline-none"
+            />
+
+            <button
+              onClick={handleWithdraw}
+              className="w-full py-3 rounded-xl bg-gray-700 hover:bg-gray-600 text-white font-semibold shadow-md"
+            >
+              Withdraw
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
